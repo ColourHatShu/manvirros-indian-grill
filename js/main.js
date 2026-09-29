@@ -130,13 +130,8 @@ burger.addEventListener('click', () => {
   if (open) gsap.from('#drawer > a', { y: 40, opacity: 0, stagger: 0.05, duration: 0.8, ease: 'expo.out', delay: 0.15 });
 });
 
-// ---------------- cursor, magnetic buttons, 3D tilt ----------------
+// ---------------- magnetic buttons, 3D tilt ----------------
 if (FINE_POINTER && !REDUCED) {
-  const cur = $('.cursor');
-  const xTo = gsap.quickTo(cur, 'x', { duration: 0.35, ease: 'power3' });
-  const yTo = gsap.quickTo(cur, 'y', { duration: 0.35, ease: 'power3' });
-  addEventListener('pointermove', (e) => { xTo(e.clientX); yTo(e.clientY); });
-  document.addEventListener('pointerover', (e) => cur.classList.toggle('is-hover', !!e.target.closest('a, button, .tilt, input, label')));
 
   $$('.magnetic').forEach((el) => {
     el.addEventListener('pointermove', (e) => {
