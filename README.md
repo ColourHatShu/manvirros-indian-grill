@@ -20,8 +20,8 @@ Upload the folder to any static host (the current host, Netlify, Cloudflare Page
 
 | Section | Tech |
 |---|---|
-| Hero | A reel of **real footage** (tandoori skewers being basted over charcoal, a cream pour into saag paneer, a wok over roaring flame) that crossfades between clips. **Photoscanned** onion, ginger, lime, lemon and pomegranate float over it in real-time 3D and react to the mouse and scroll. |
-| **The Flip** | **Real slow-motion footage** of a wok over high flame, scrubbed frame by frame by scroll, with a REC/timecode HUD. Scanned produce is tossed up through the frame in 3D. |
+| Hero | A reel of **real footage** (tandoori skewers being basted over charcoal, a cream pour into saag paneer, a wok over roaring flame) that crossfades between clips. |
+| **The Flip** | **Real slow-motion footage** of a wok over high flame, scrubbed frame by frame by scroll, with a REC/timecode HUD. |
 | Signatures | Pinned horizontal scroll with 3D tilt cards. Three of the cards play real footage on hover. |
 | The Tandoor | Real footage of bread baked in a tandoor, framed as a tilted 3D card that swings flat to full screen as you scroll |
 | Menu | All 224 items with category tabs, live search with highlighting, and a vegetarian filter |
@@ -29,7 +29,7 @@ Upload the folder to any static host (the current host, Netlify, Cloudflare Page
 | Gallery | Masonry grid with a lightbox (keyboard arrows work) |
 | Visit | A live **Open now / Closed** status in Nanaimo time, hours, a map, and click-to-call |
 
-Videos play only while they're on screen. The 3D layers pause when off-screen, and phones get fewer objects. Browsers without WebGL simply show the footage with no 3D layer, and `prefers-reduced-motion` stops the reel from cycling.
+Videos play only while they're on screen, and `prefers-reduced-motion` stops the reel from cycling. There is no WebGL; the remaining 3D effects are CSS transforms (tilt cards, flip cards, the tandoor frame).
 
 **Online ordering and table booking** use the same GloriaFood restaurant IDs as the current site, so orders keep flowing to the same account.
 
@@ -42,10 +42,6 @@ ffmpeg -i toss.mov -vf scale=1920:-2 -c:v libx264 -g 1 -crf 23 -an -movflags +fa
 ```
 
 Then set `data-video="assets/flip.mp4"` on `<section id="flip">` in `index.html` to replace the stock clip.
-
-## 3D produce
-
-The floating onion, ginger, lime, lemon and pomegranate are photoscanned models from [Poly Haven](https://polyhaven.com/models/food). They're CC0 (public domain), so there's nothing to credit or license. `js/produce.js` currently loads them from Poly Haven's CDN. Before launch, download the 1k glTF versions into `/assets/models` and point `BASE` in that file at them, so the site doesn't depend on someone else's bandwidth.
 
 ## Video
 

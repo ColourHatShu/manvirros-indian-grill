@@ -148,7 +148,6 @@ a { color: inherit; }
   transition: opacity 1.6s ease, transform 8s linear;
 }
 .hero__reel video.is-on { opacity: 1; transform: scale(1); }
-.hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
 .hero__vignette {
   position: absolute; inset: 0; pointer-events: none;
   background:
@@ -218,7 +217,6 @@ a { color: inherit; }
 .flip { position: relative; height: 520vh; background: #0a0605; }
 .flip__sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .flip__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.85) contrast(1.08) saturate(1.1); }
-.flip__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
 .flip__sticky::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.65)); }
 .flip__bars::before, .flip__bars::after { content: ''; position: absolute; left: 0; right: 0; height: 9vh; background: #000; z-index: 2; }
 .flip__bars::before { top: 0; } .flip__bars::after { bottom: 0; }

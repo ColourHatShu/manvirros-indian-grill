@@ -16,12 +16,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 
-  <script type="importmap">
-    { "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
-    } }
-  </script>
 
   <script type="application/ld+json">
   {
@@ -115,7 +109,6 @@
         <video src="https://videos.pexels.com/video-files/34798481/14753601_1280_720_25fps.mp4" muted playsinline preload="metadata" data-start="1"></video>
         <video src="https://videos.pexels.com/video-files/4926209/4926209-hd_1366_720_30fps.mp4" muted playsinline preload="metadata"></video>
       </div>
-      <canvas class="hero__canvas" id="hero3d" aria-label="Real onion, ginger, lime, lemon and pomegranate floating in 3D"></canvas>
       <div class="hero__vignette"></div>
       <div class="hero__content">
         <p class="eyebrow reveal-up"><span class="open-dot" data-open-dot></span><span data-open-text>Terminal Avenue · Nanaimo</span></p>
@@ -172,7 +165,6 @@
          ffmpeg -i in.mov -vf scale=1920:-2 -c:v libx264 -g 1 -crf 23 -an -movflags +faststart assets/flip.mp4 -->
     <section class="flip" id="flip" aria-label="The Flip: a slow-motion wok toss over open flame" data-video="https://videos.pexels.com/video-files/2894888/2894888-hd_1280_720_24fps.mp4">
       <div class="flip__sticky">
-        <canvas class="flip__canvas" id="flip3d" aria-hidden="true"></canvas>
         <div class="flip__bars" aria-hidden="true"></div>
         <div class="flip__hud" aria-hidden="true">
           <span class="rec"><i></i>REC</span>

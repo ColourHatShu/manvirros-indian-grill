@@ -29,16 +29,6 @@ document.addEventListener('click', (e) => {
   scrollTo(el);
 });
 
-// ---------------- shared 3D state ----------------
-const pointer = { mx: 0, my: 0 };
-const heroState = { intro: 0, scroll: 0, ...pointer };
-const flipState = { p: 0, mx: 0 };
-addEventListener('pointermove', (e) => {
-  const mx = (e.clientX / innerWidth) * 2 - 1, my = (e.clientY / innerHeight) * 2 - 1;
-  heroState.mx = flipState.mx = mx;
-  heroState.my = my;
-}, { passive: true });
-
 // ---------------- real footage ----------------
 // Play a video only while it's on screen — saves battery and bandwidth.
 function playWhenVisible(v, margin = '0px') {
@@ -76,7 +66,7 @@ const flipVideo = (() => {
   const src = $('#flip').dataset.video;
   if (!src) return null;
   const v = Object.assign(document.createElement('video'), { src, muted: true, playsInline: true, preload: 'auto', className: 'flip__video' });
-  $('#flip3d').before(v);
+  $('.flip__bars').before(v);
   let busy = false, want = 0;
   const seek = () => {
     if (busy || !v.duration) return;
@@ -106,20 +96,6 @@ $$('.dish[data-video]').forEach((card) => {
   card.addEventListener('pointerleave', () => { v?.pause(); card.classList.remove('is-playing'); });
 });
 
-async function boot3D() {
-  const test = document.createElement('canvas');
-  if (!(test.getContext('webgl2') || test.getContext('webgl'))) return false;
-  try {
-    const [{ initHero }, { initFlip }] = await Promise.all([import('./hero3d.js'), import('./flip3d.js')]);
-    initHero($('#hero3d'), heroState);
-    initFlip($('#flip3d'), flipState);
-    return true;
-  } catch (err) {
-    console.warn('3D disabled:', err);
-    return false;
-  }
-}
-
 // ---------------- loader → intro ----------------
 $$('.loader__petals path').forEach((p, i) => p.style.setProperty('--i', i));
 const counter = { v: 0 };
@@ -127,7 +103,6 @@ const countTo = (v, d) => gsap.to(counter, { v, duration: d, ease: 'power2.out',
 countTo(70, 1.6);
 
 const ready = Promise.all([
-  boot3D().then((ok) => { if (!ok) document.documentElement.classList.add('no-webgl'); }),
   document.fonts?.ready,
   new Promise((r) => setTimeout(r, 900)),
 ]);
@@ -136,8 +111,7 @@ ready.then(() => {
   const tl = gsap.timeline({ delay: 0.5, onComplete: () => document.body.classList.remove('is-loading') });
   tl.to('#loader', { clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'expo.inOut' })
     .set('#loader', { display: 'none' })
-    .to(heroState, { intro: 1, duration: 2.4, ease: 'expo.out' }, '-=0.6')
-    .from('.hero__title .word', { yPercent: 115, rotate: 6, duration: 1.3, stagger: 0.08, ease: 'expo.out' }, '<')
+    .from('.hero__title .word', { yPercent: 115, rotate: 6, duration: 1.3, stagger: 0.08, ease: 'expo.out' }, '-=0.5')
     .from('.hero .reveal-up', { y: 30, opacity: 0, duration: 1, stagger: 0.12, ease: 'power3.out' }, '<0.3')
     // children, not .nav itself — .nav has a CSS transform transition for hide-on-scroll
     .from('.nav > *', { y: -30, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out' }, '<0.2');
@@ -256,7 +230,6 @@ $$('[data-count]').forEach((el) => {
 });
 
 // hero scroll-away
-ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true, onUpdate: (s) => { heroState.scroll = s.progress; } });
 gsap.to('.hero__content', { y: -120, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: '80% top', scrub: true } });
 
 // ---------------- THE FLIP: scroll-scrubbed slow-mo "video" ----------------
@@ -267,7 +240,6 @@ ScrollTrigger.create({
   trigger: '#flip', start: 'top top', end: 'bottom bottom', scrub: true,
   onUpdate: (s) => {
     const p = s.progress;
-    flipState.p = p;
     flipVideo?.scrubTo(p);
     bar.style.transform = `scaleX(${p})`;
     // camera-style timecode of the footage position
