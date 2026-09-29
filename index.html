@@ -109,7 +109,13 @@
   <main id="main">
     <!-- ============ HERO ============ -->
     <section class="hero" id="top">
-      <canvas class="hero__canvas" id="hero3d" aria-label="A copper karahi of butter chicken with spices floating around it"></canvas>
+      <!-- real footage (Pexels, free licence), crossfaded by main.js -->
+      <div class="hero__reel" aria-hidden="true">
+        <video class="is-on" src="https://videos.pexels.com/video-files/9574814/9574814-hd_1280_720_25fps.mp4" muted playsinline preload="auto" poster="https://images.unsplash.com/photo-1610057099431-d73a1c9d2f2f?auto=format&fit=crop&w=1600&q=70"></video>
+        <video src="https://videos.pexels.com/video-files/34798481/14753601_1280_720_25fps.mp4" muted playsinline preload="metadata" data-start="1"></video>
+        <video src="https://videos.pexels.com/video-files/4926209/4926209-hd_1366_720_30fps.mp4" muted playsinline preload="metadata"></video>
+      </div>
+      <canvas class="hero__canvas" id="hero3d" aria-label="Real onion, ginger, lime, lemon and pomegranate floating in 3D"></canvas>
       <div class="hero__vignette"></div>
       <div class="hero__content">
         <p class="eyebrow reveal-up"><span class="open-dot" data-open-dot></span><span data-open-text>Terminal Avenue · Nanaimo</span></p>
@@ -160,11 +166,11 @@
       </div>
     </section>
 
-    <!-- ============ THE FLIP (scroll-scrubbed 3D "video") ============ -->
-    <!-- Have real footage? Set data-video="assets/flip.mp4" and it replaces the 3D scene,
-         scrubbed frame-by-frame by scroll. Encode with dense keyframes for smooth scrubbing:
+    <!-- ============ THE FLIP: real slow-motion footage scrubbed by scroll ============ -->
+    <!-- Swap data-video for the restaurant's own clip any time. Encode with a keyframe on
+         every frame for silky scrubbing:
          ffmpeg -i in.mov -vf scale=1920:-2 -c:v libx264 -g 1 -crf 23 -an -movflags +faststart assets/flip.mp4 -->
-    <section class="flip" id="flip" aria-label="The Flip: a slow-motion karahi toss" data-video="">
+    <section class="flip" id="flip" aria-label="The Flip: a slow-motion wok toss over open flame" data-video="https://videos.pexels.com/video-files/2894888/2894888-hd_1280_720_24fps.mp4">
       <div class="flip__sticky">
         <canvas class="flip__canvas" id="flip3d" aria-hidden="true"></canvas>
         <div class="flip__bars" aria-hidden="true"></div>
@@ -174,10 +180,10 @@
           <span class="fps">1000 fps · slow motion</span>
         </div>
         <div class="flip__captions">
-          <div class="flip__cap" data-at="0"><p class="eyebrow">Chapter I · The Flip</p><h2 class="h2">High heat.<br><em>Higher stakes.</em></h2><p>Keep scrolling — you’re in control of the camera.</p></div>
+          <div class="flip__cap" data-at="0"><p class="eyebrow">Chapter I · The Flip</p><h2 class="h2">High heat.<br><em>Higher stakes.</em></h2><p>Keep scrolling — you’re in control of the footage.</p></div>
           <div class="flip__cap" data-at="1"><h2 class="h2">One flick of the wrist.</h2><p>Every karahi dish is tossed to order over open flame.</p></div>
-          <div class="flip__cap" data-at="2"><h2 class="h2"><em>Bullet time.</em></h2><p>Tikka, paneer and fresh naan, suspended mid-air, kissed by smoke.</p></div>
-          <div class="flip__cap" data-at="3"><h2 class="h2">Stuck the landing.</h2><p>From the pan to your table in minutes. <a href="#menu" class="link">See the menu →</a></p></div>
+          <div class="flip__cap" data-at="2"><h2 class="h2"><em>Slow it right down.</em></h2><p>Flame licks the pan, the spices bloom, the aroma hits the room.</p></div>
+          <div class="flip__cap" data-at="3"><h2 class="h2">Straight to your table.</h2><p>From the pan to your table in minutes. <a href="#menu" class="link">See the menu →</a></p></div>
         </div>
         <div class="flip__progress" aria-hidden="true"><span id="flipBar"></span></div>
       </div>
@@ -191,7 +197,7 @@
           <h2 class="h2">The plates Nanaimo<br><em>keeps coming back for.</em></h2>
         </div>
         <div class="sig__track">
-          <article class="dish tilt">
+          <article class="dish tilt" data-video="https://videos.pexels.com/video-files/11895617/11895617-hd_1280_720_60fps.mp4">
             <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=1200&q=75" alt="Butter chicken with basmati rice" loading="lazy">
             <div class="dish__body"><span class="dish__no">01</span><h3>Butter Chicken</h3><p>Tandoori-marinated breast in a tomato butter-cream sauce. Out of this world.</p><span class="dish__price">$17.99</span></div>
           </article>
@@ -199,7 +205,7 @@
             <img src="https://images.unsplash.com/photo-1610057099431-d73a1c9d2f2f?auto=format&fit=crop&w=1200&q=75" alt="Tandoori chicken" loading="lazy">
             <div class="dish__body"><span class="dish__no">02</span><h3>Tandoori Chicken</h3><p>Bone-in, yogurt-marinated and roasted in the clay oven. Served sizzling.</p><span class="dish__price">$21.99</span></div>
           </article>
-          <article class="dish tilt">
+          <article class="dish tilt" data-video="https://videos.pexels.com/video-files/29711427/12775511_1280_720_30fps.mp4">
             <img src="https://images.unsplash.com/photo-1655979284091-eea0e93405ee?auto=format&fit=crop&w=1200&q=75" alt="Fresh naan bread" loading="lazy">
             <div class="dish__body"><span class="dish__no">03</span><h3>Garlic Naan</h3><p>Slapped onto the tandoor wall, finished with garlic and basil.</p><span class="dish__price">$3.99</span></div>
           </article>
@@ -207,7 +213,7 @@
             <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1200&q=75" alt="Golden samosas" loading="lazy">
             <div class="dish__body"><span class="dish__no">04</span><h3>Veggie Samosa</h3><p>Flaky pastry, spiced peas and potato, tamarind and mint chutney.</p><span class="dish__price">$7.99</span></div>
           </article>
-          <article class="dish tilt">
+          <article class="dish tilt" data-video="https://videos.pexels.com/video-files/9574814/9574814-hd_1280_720_25fps.mp4">
             <img src="https://images.unsplash.com/photo-1779474989201-fe2d22ff3f79?auto=format&fit=crop&w=1200&q=75" alt="Chicken tikka skewers on the grill" loading="lazy">
             <div class="dish__body"><span class="dish__no">05</span><h3>Chicken Tikka</h3><p>Boneless chicken in our special marinade, charred on skewers in the tandoor.</p><span class="dish__price">$18.99</span></div>
           </article>
@@ -226,10 +232,12 @@
     <!-- ============ TANDOOR ============ -->
     <section class="tandoor" id="tandoor" aria-label="The tandoor">
       <div class="tandoor__sticky">
-        <canvas class="tandoor__canvas" id="tandoor3d" aria-hidden="true"></canvas>
+        <div class="tandoor__frame" aria-hidden="true">
+          <video src="https://videos.pexels.com/video-files/38483155/16343320_1280_720_60fps.mp4" muted playsinline loop preload="metadata" poster="https://images.unsplash.com/photo-1763951718950-c536b1295213?auto=format&fit=crop&w=1600&q=70"></video>
+        </div>
         <div class="tandoor__steps">
           <div class="step"><span class="step__n">I</span><h3>Marinated overnight</h3><p>Yogurt, ginger, garlic and a spice blend that never leaves the family.</p></div>
-          <div class="step"><span class="step__n">II</span><h3>Into the clay oven</h3><p>Tandoors run hotter than 400°C. Skewers go in; smoke and char come out.</p></div>
+          <div class="step"><span class="step__n">II</span><h3>Into the clay oven</h3><p>Naan is slapped onto the blistering clay wall; skewers go in, smoke and char come out.</p></div>
           <div class="step"><span class="step__n">III</span><h3>Served sizzling</h3><p>On a hot plate with peppers, onions, cabbage and our butter sauce.</p></div>
         </div>
         <p class="tandoor__label eyebrow">Chapter II · The Tandoor</p>

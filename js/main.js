@@ -33,33 +33,86 @@ document.addEventListener('click', (e) => {
 const pointer = { mx: 0, my: 0 };
 const heroState = { intro: 0, scroll: 0, ...pointer };
 const flipState = { p: 0, mx: 0 };
-const tandoorState = { p: 0, mx: 0 };
 addEventListener('pointermove', (e) => {
   const mx = (e.clientX / innerWidth) * 2 - 1, my = (e.clientY / innerHeight) * 2 - 1;
-  heroState.mx = flipState.mx = tandoorState.mx = mx;
+  heroState.mx = flipState.mx = mx;
   heroState.my = my;
 }, { passive: true });
 
-// Optional real footage for The Flip: scroll scrubs video.currentTime instead of the 3D scene.
+// ---------------- real footage ----------------
+// Play a video only while it's on screen — saves battery and bandwidth.
+function playWhenVisible(v, margin = '0px') {
+  new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { rootMargin: margin }).observe(v);
+}
+
+// Hero: crossfade through a reel of real kitchen footage.
+const reel = $$('.hero__reel video');
+let reelI = 0;
+const heroOnScreen = { v: true };
+new IntersectionObserver(([e]) => {
+  heroOnScreen.v = e.isIntersecting;
+  e.isIntersecting ? reel[reelI].play().catch(() => {}) : reel.forEach((v) => v.pause());
+}).observe($('.hero'));
+reel.forEach((v) => v.addEventListener('loadedmetadata', () => { if (v.dataset.start) v.currentTime = +v.dataset.start; }, { once: true }));
+reel[0].play().catch(() => {});
+if (!REDUCED) {
+  setInterval(() => {
+    if (!heroOnScreen.v || document.hidden) return;
+    const prev = reel[reelI];
+    reelI = (reelI + 1) % reel.length;
+    const next = reel[reelI];
+    next.preload = 'auto';
+    next.currentTime = +(next.dataset.start || 0);
+    next.play().catch(() => {});
+    next.classList.add('is-on');
+    prev.classList.remove('is-on');
+    setTimeout(() => prev.pause(), 1600);
+  }, 7000);
+}
+
+// The Flip: real slow-motion footage, scrubbed by scroll. Seeks are chained (never more
+// than one in flight) so fast scrolling stays smooth instead of queueing up stale frames.
 const flipVideo = (() => {
   const src = $('#flip').dataset.video;
   if (!src) return null;
-  const v = Object.assign(document.createElement('video'), { src, muted: true, playsInline: true, preload: 'auto', className: 'flip__canvas' });
-  v.style.objectFit = 'cover';
-  $('#flip3d').replaceWith(v);
+  const v = Object.assign(document.createElement('video'), { src, muted: true, playsInline: true, preload: 'auto', className: 'flip__video' });
+  $('#flip3d').before(v);
+  let busy = false, want = 0;
+  const seek = () => {
+    if (busy || !v.duration) return;
+    const t = want * (v.duration - 0.05);
+    if (Math.abs(v.currentTime - t) < 0.02) return;
+    busy = true;
+    v.currentTime = t;
+  };
+  v.addEventListener('seeked', () => { busy = false; seek(); });
+  v.addEventListener('loadedmetadata', seek);
+  v.scrubTo = (p) => { want = p; seek(); };
   return v;
 })();
+
+// Tandoor + dish cards
+playWhenVisible($('.tandoor__frame video'), '200px');
+$$('.dish[data-video]').forEach((card) => {
+  let v;
+  card.addEventListener('pointerenter', () => {
+    if (!v) {
+      v = Object.assign(document.createElement('video'), { src: card.dataset.video, muted: true, playsInline: true, loop: true, className: 'dish__video' });
+      card.querySelector('img').after(v);
+    }
+    v.play().catch(() => {});
+    card.classList.add('is-playing');
+  });
+  card.addEventListener('pointerleave', () => { v?.pause(); card.classList.remove('is-playing'); });
+});
 
 async function boot3D() {
   const test = document.createElement('canvas');
   if (!(test.getContext('webgl2') || test.getContext('webgl'))) return false;
   try {
-    const [{ initHero }, { initFlip }, { initTandoor }] = await Promise.all([
-      import('./hero3d.js'), import('./flip3d.js'), import('./tandoor3d.js'),
-    ]);
+    const [{ initHero }, { initFlip }] = await Promise.all([import('./hero3d.js'), import('./flip3d.js')]);
     initHero($('#hero3d'), heroState);
-    if (!flipVideo) initFlip($('#flip3d'), flipState);
-    initTandoor($('#tandoor3d'), tandoorState);
+    initFlip($('#flip3d'), flipState);
     return true;
   } catch (err) {
     console.warn('3D disabled:', err);
@@ -215,10 +268,10 @@ ScrollTrigger.create({
   onUpdate: (s) => {
     const p = s.progress;
     flipState.p = p;
-    if (flipVideo?.duration) flipVideo.currentTime = p * (flipVideo.duration - 0.05);
+    flipVideo?.scrubTo(p);
     bar.style.transform = `scaleX(${p})`;
-    // fake camera timecode: 8 real seconds of footage stretched over the scroll
-    const frames = Math.floor(p * 8 * 24);
+    // camera-style timecode of the footage position
+    const frames = Math.floor(p * (flipVideo?.duration || 8) * 24);
     const pad = (n) => String(n).padStart(2, '0');
     tcEl.textContent = `00:00:${pad(Math.floor(frames / 24))}:${pad(frames % 24)}`;
     caps.forEach((c, i) => {
@@ -241,12 +294,18 @@ gsap.to(track, {
 });
 
 // ---------------- tandoor chapter ----------------
+// the footage starts as a tilted 3D card and swings flat to fill the screen
+if (!REDUCED) {
+  gsap.fromTo('.tandoor__frame',
+    { rotateX: 32, rotateY: -14, scale: 0.62, borderRadius: 32, yPercent: 6 },
+    { rotateX: 0, rotateY: 0, scale: 1, borderRadius: 0, yPercent: 0, ease: 'power2.inOut',
+      scrollTrigger: { trigger: '#tandoor', start: 'top bottom', end: '35% bottom', scrub: 1 } });
+}
 const steps = $$('.step');
 ScrollTrigger.create({
   trigger: '#tandoor', start: 'top top', end: 'bottom bottom', scrub: true,
   onUpdate: (s) => {
     const p = s.progress;
-    tandoorState.p = p;
     const idx = Math.min(2, Math.floor(p * 3.2));
     steps.forEach((st, i) => {
       const on = i === idx;
