@@ -129,8 +129,8 @@ a { color: inherit; }
 .drawer > a { font: 400 clamp(36px, 10vw, 56px)/1.15 var(--serif); text-decoration: none; }
 .drawer > a:hover { color: var(--saffron); font-style: italic; }
 .drawer__cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
-@media (max-width: 1080px) { .nav__links { display: none; } .nav__cta { margin-left: auto; } }
-@media (max-width: 720px) { .nav__cta { display: none; } .nav__burger { display: block; } }
+@media (max-width: 1080px) { .nav__links { display: none; } .nav__cta { margin-left: auto; } .nav__burger { display: block; margin-left: 0; } }
+@media (max-width: 720px) { .nav__cta { display: none; } .nav__burger { margin-left: auto; } }
 
 /* ---------- hero ---------- */
 .hero { position: relative; height: 100svh; min-height: 620px; overflow: hidden; display: flex; align-items: center; }
@@ -233,6 +233,7 @@ a { color: inherit; }
 .sig__pin { height: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; gap: 36px; }
 .sig__head { padding: 0 var(--gutter); }
 .sig__head .h2 { margin: 0; }
+.sig__hint { display: none; margin: 12px 0 0; color: var(--muted); font-size: 13px; }
 .sig__track { display: flex; gap: 28px; padding: 0 var(--gutter); width: max-content; perspective: 1400px; }
 .dish {
   position: relative; flex: none; width: clamp(260px, 28vw, 380px); aspect-ratio: 3/4;
@@ -435,6 +436,117 @@ address a:hover { color: var(--saffron); }
 .footer__row nav { display: flex; gap: 22px; flex-wrap: wrap; }
 .footer__row a { text-decoration: none; }
 .footer__row a:hover { color: var(--saffron); }
+
+/* ==========================================================
+   Phones & tablets (and any touch screen): no scroll-pinning,
+   native swiping, bigger tap targets. Mirrors DESKTOP in main.js.
+   ========================================================== */
+.nav:not(.is-scrolled) .brand { text-shadow: 0 2px 18px rgba(0,0,0,.6); }
+
+@media (max-width: 900px), (hover: none), (pointer: coarse) {
+  /* signatures: swipeable row with snap */
+  .sig__pin { height: auto; padding: 90px 0; gap: 28px; }
+  .sig__track {
+    width: auto; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--gutter);
+    -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 8px; transform: none !important;
+  }
+  .sig__track::-webkit-scrollbar { display: none; }
+  .sig__track::after { content: ''; flex: 0 0 calc(var(--gutter) - 28px); }
+  .dish { scroll-snap-align: start; width: min(78vw, 360px); }
+  .dish[data-video]::after {   /* reuses the .tilt glow pseudo-element, so reset its inset/opacity */
+    content: '▶  Tap to play'; position: absolute; z-index: 3; inset: 14px 14px auto auto; opacity: 1; padding: 7px 12px; border-radius: 999px;
+    background: rgba(14,9,7,.6); backdrop-filter: blur(6px); font: 600 11px/1 var(--sans); letter-spacing: .06em; color: var(--cream);
+  }
+  .dish.is-playing::after { content: '❚❚  Playing'; }
+  .sig__hint { display: block; }
+
+  /* tandoor: normal section — footage, then the three steps */
+  .tandoor { height: auto; padding-bottom: 70px; }
+  .tandoor__sticky { position: relative; height: auto; overflow: visible; perspective: none; }
+  .tandoor__frame { position: relative; inset: auto; height: 62svh; min-height: 340px; transform: none !important; border-radius: 0 !important; }
+  .tandoor__label { top: 90px; }
+  .tandoor__steps { position: relative; inset: auto; top: auto; right: auto; bottom: auto; transform: none; width: auto; height: auto;
+    margin: -60px var(--gutter) 0; display: grid; gap: 14px; z-index: 2; }
+  .step { position: relative; inset: auto; opacity: 1 !important; transform: none !important; padding: 24px; }
+  .step__n { font-size: 40px; }
+  .step h3 { font-size: 24px; }
+
+  /* bigger tap targets */
+  .menu__tab { min-height: 44px; padding: 12px 18px; }
+  .toggle { min-height: 44px; }
+  .nav__links a, .footer__row a { padding-block: 10px; }
+}
+@media (min-width: 700px) and (max-width: 900px), (min-width: 700px) and (hover: none) {
+  .tandoor__steps { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 600px) {
+  .section { padding-block: 72px; }
+  .h2 { font-size: clamp(30px, 8.6vw, 40px); }
+  .hero__lede { font-size: 16px; margin-bottom: 28px; }
+  .hero__actions .btn { flex: 1 1 100%; }
+  .hero__scroll { display: none; }
+  .marquee { padding: 16px 0; }
+
+  .story__media { aspect-ratio: 1 / 1; }
+  .story__seal { width: 100px; height: 100px; }
+  .stats { gap: 12px; margin-top: 30px; }
+  .stats dd { font-size: 12px; }
+
+  .flip__bars::before, .flip__bars::after { height: 5vh; }
+  .flip__hud { top: calc(5vh + 14px); gap: 14px; font-size: 10px; }
+  .flip__hud .fps { display: none; }
+  .flip__captions { bottom: calc(5vh + 36px); }
+  .flip__progress { bottom: calc(5vh + 14px); }
+
+  .mteaser__cta { width: 100%; }
+  .mteaser__cta .btn { flex: 1 1 100%; }
+  .mteaser__grid { gap: 10px; }
+  .mcat { aspect-ratio: 1 / 1; padding: 14px; }
+  .mcat__name { font-size: 19px; }
+  .mcat__count { font-size: 12px; }
+
+  .qual__grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .flipcard__face { padding: 14px; }
+  .flipcard__face b { font-size: 19px; }
+  .flipcard__back { gap: 8px; }
+  .flipcard__back span { font-size: 12.5px; line-height: 1.5; }
+
+  .catering { padding: 90px 12px; min-height: auto; }
+  .catering__card { padding: 26px 20px; border-radius: 22px; }
+  .catering__cta .btn { flex: 1 1 100%; }
+
+  .gallery__grid { columns: 2; column-gap: 8px; }
+  .gallery__item { margin-bottom: 8px; border-radius: 10px; }
+  .lightbox__prev, .lightbox__next { top: auto !important; bottom: 24px; }
+  .lightbox__prev { left: calc(50% - 64px) !important; }
+  .lightbox__next { right: calc(50% - 64px) !important; }
+
+  .hours th, .hours td { padding: 13px 0; font-size: 14px; }
+  address a { font-size: 18px; }
+  .visit__cta .btn { flex: 1 1 100%; }
+  .visit__map { aspect-ratio: 4 / 3; border-radius: 20px; }
+
+  .footer__row { flex-direction: column; text-align: center; align-items: center; }
+  .footer__row nav { justify-content: center; }
+
+  /* menu page */
+  .menu--page { padding-top: 100px; }
+  .menu__back { margin-bottom: 16px; }
+  .item__name { font-size: 17px; }
+  .menu__order { padding: 24px 20px; }
+  .menu__order .btn { flex: 1 1 100%; }
+  .menu__order p { font-size: 26px; }
+}
+
+/* short landscape phones */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero { min-height: 100svh; align-items: center; padding-bottom: 0; }
+  .hero__title { font-size: 44px; margin-bottom: 14px; }
+  .hero__lede { display: none; }
+  .flip { min-height: 100svh; }
+}
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {

@@ -66,15 +66,21 @@ playWhenVisible(flipVideo, '100px');
 playWhenVisible($('.tandoor__frame video'), '200px');
 $$('.dish[data-video]').forEach((card) => {
   let v;
-  card.addEventListener('pointerenter', () => {
+  const start = () => {
     if (!v) {
       v = Object.assign(document.createElement('video'), { src: card.dataset.video, muted: true, playsInline: true, loop: true, className: 'dish__video' });
       card.querySelector('img').after(v);
     }
     v.play().catch(() => {});
     card.classList.add('is-playing');
-  });
-  card.addEventListener('pointerleave', () => { v?.pause(); card.classList.remove('is-playing'); });
+  };
+  const stop = () => { v?.pause(); card.classList.remove('is-playing'); };
+  // mouse: play on hover. touch: tap to play / tap again to stop
+  card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') start(); });
+  card.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') stop(); });
+  let lastPointer = 'mouse';
+  card.addEventListener('pointerdown', (e) => { lastPointer = e.pointerType; });
+  card.addEventListener('click', () => { if (lastPointer !== 'mouse') (card.classList.contains('is-playing') ? stop : start)(); });
 });
 
 // ---------------- loader → intro ----------------
@@ -227,36 +233,42 @@ flipVideo.addEventListener('timeupdate', () => {
 });
 showCap(0);
 
-// ---------------- signatures: horizontal scroll ----------------
-const track = $('.sig__track');
-const trackShift = () => -(track.scrollWidth - innerWidth);
-gsap.to(track, {
-  x: trackShift, ease: 'none',
-  scrollTrigger: { trigger: '.sig', pin: '.sig__pin', start: 'top top', end: () => `+=${-trackShift()}`, scrub: 1, invalidateOnRefresh: true },
-});
+// Scroll-pinned effects only on desktops with a mouse. Phones and tablets get native
+// swiping (see the matching @media block in style.css) — pinned scroll fights touch.
+const DESKTOP = '(min-width: 901px) and (hover: hover) and (pointer: fine)';
+const mm = gsap.matchMedia();
+mm.add(DESKTOP, () => {
+  // ---------------- signatures: horizontal scroll ----------------
+  const track = $('.sig__track');
+  const trackShift = () => -(track.scrollWidth - innerWidth);
+  gsap.to(track, {
+    x: trackShift, ease: 'none',
+    scrollTrigger: { trigger: '.sig', pin: '.sig__pin', start: 'top top', end: () => `+=${-trackShift()}`, scrub: 1, invalidateOnRefresh: true },
+  });
 
-// ---------------- tandoor chapter ----------------
-// the footage starts as a tilted 3D card and swings flat to fill the screen
-if (!REDUCED) {
-  gsap.fromTo('.tandoor__frame',
-    { rotateX: 32, rotateY: -14, scale: 0.62, borderRadius: 32, yPercent: 6 },
-    { rotateX: 0, rotateY: 0, scale: 1, borderRadius: 0, yPercent: 0, ease: 'power2.inOut',
-      scrollTrigger: { trigger: '#tandoor', start: 'top bottom', end: '35% bottom', scrub: 1 } });
-}
-const steps = $$('.step');
-ScrollTrigger.create({
-  trigger: '#tandoor', start: 'top top', end: 'bottom bottom', scrub: true,
-  onUpdate: (s) => {
-    const p = s.progress;
-    const idx = Math.min(2, Math.floor(p * 3.2));
-    steps.forEach((st, i) => {
-      const on = i === idx;
-      if (on !== st._on) {
-        st._on = on;
-        gsap.to(st, { opacity: on ? 1 : 0, y: on ? 0 : (i < idx ? -40 : 40), rotateX: on ? 0 : (i < idx ? 12 : -12), duration: 0.7, ease: 'expo.out', overwrite: true });
-      }
-    });
-  },
+  // ---------------- tandoor chapter ----------------
+  // the footage starts as a tilted 3D card and swings flat to fill the screen
+  if (!REDUCED) {
+    gsap.fromTo('.tandoor__frame',
+      { rotateX: 32, rotateY: -14, scale: 0.62, borderRadius: 32, yPercent: 6 },
+      { rotateX: 0, rotateY: 0, scale: 1, borderRadius: 0, yPercent: 0, ease: 'power2.inOut',
+        scrollTrigger: { trigger: '#tandoor', start: 'top bottom', end: '35% bottom', scrub: 1 } });
+  }
+  const steps = $$('.step');
+  ScrollTrigger.create({
+    trigger: '#tandoor', start: 'top top', end: 'bottom bottom', scrub: true,
+    onUpdate: (s) => {
+      const idx = Math.min(2, Math.floor(s.progress * 3.2));
+      steps.forEach((st, i) => {
+        const on = i === idx;
+        if (on !== st._on) {
+          st._on = on;
+          gsap.to(st, { opacity: on ? 1 : 0, y: on ? 0 : (i < idx ? -40 : 40), rotateX: on ? 0 : (i < idx ? 12 : -12), duration: 0.7, ease: 'expo.out', overwrite: true });
+        }
+      });
+    },
+  });
+  return () => $$('.step').forEach((st) => { st._on = undefined; });
 });
 
 // ---------------- qualities: tap to flip on touch ----------------
