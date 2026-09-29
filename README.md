@@ -43,6 +43,10 @@ ffmpeg -i toss.mov -vf scale=1920:-2 -c:v libx264 -g 1 -crf 23 -an -movflags +fa
 
 Then set `data-video="assets/flip.mp4"` on `<section id="flip">` in `index.html`. Scroll now scrubs the video in place of the 3D scene.
 
+## 3D produce
+
+The floating onion, ginger, lime, lemon and pomegranate are photoscanned models from [Poly Haven](https://polyhaven.com/models/food). They're CC0 (public domain), so there's nothing to credit or license. `js/produce.js` currently loads them from Poly Haven's CDN. Before launch, download the 1k glTF versions into `/assets/models` and point `BASE` in that file at them, so the site doesn't depend on someone else's bandwidth.
+
 ## Photos
 
 The photos are free stock from [Unsplash](https://unsplash.com/license): free for commercial use, attribution not required, and hotlinking from `images.unsplash.com` is officially supported. Photographers include Raman, Nathan Dumlao, Ajeet Panesar, Abhijit Biswas, kabir cheema, Muha Ajjan, Shreyak Singh, Jeffrey van Rossum, Anju Ravindranath, Marion Botella, Ratul Ghosh, Perspective Studio, Andy Hay, Harsh Pandey, Zoshua Colah, Jaspinder Singh, Hrushi Chavhan, Kalyani Akella, amirali mirhashemian, Z Grills Australia and Kanika Kishore.

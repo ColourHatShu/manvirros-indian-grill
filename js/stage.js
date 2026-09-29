@@ -51,9 +51,12 @@ export function createStage(canvas, { fov = 35, bloom = 0, bg = null } = {}) {
     // compile shaders up front so a scene doesn't flash black the first time it scrolls in
     update(0, 0);
     renderer.compileAsync ? renderer.compileAsync(scene, camera).catch(() => {}) : renderer.compile(scene, camera);
+    let frame = 0;
     renderer.setAnimationLoop(() => {
       const dt = Math.min(clock.getDelta(), 0.05);
-      if (!visible) return;
+      // off-screen: still draw ~1 frame a second, so shaders/textures for models that
+      // stream in later are compiled and uploaded before the section scrolls into view
+      if (!visible && frame++ % 60) return;
       update(dt, clock.elapsedTime);
       composer ? composer.render() : renderer.render(scene, camera);
     });

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { createStage, LOW_POWER } from './stage.js';
-import { makeKarahi, simmer, makeNaan, roundedChunk, makeSpice, makeRisers, rise } from './models.js';
+import { makeKarahi, simmer, makeNaan, roundedChunk, makeRisers, rise } from './models.js';
+import { produce } from './produce.js';
 
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -82,11 +83,11 @@ export function initFlip(canvas, state) {
     const spin = new THREE.Vector3((Math.random() - 0.5) * 12, (Math.random() - 0.5) * 12, (Math.random() - 0.5) * 12);
     add(new THREE.Mesh(roundedChunk(), i % 4 === 3 ? paneerMat : tikkaMat), s, e, 2 + Math.random() * 2.2, spin, 0.17);
   }
-  for (const kind of ['chili', 'anise', 'cardamom', 'bay', 'chili', 'cinnamon', 'anise']) {
+  for (const id of ['food_lime_01', 'food_ginger_01', 'yellow_onion', 'lemon', 'food_pomegranate_01', 'food_lime_01']) {
     const a = Math.random() * Math.PI * 2, r = 1.4 + Math.random() * 1.4;
     const s = new THREE.Vector3(Math.cos(a) * 0.5, 0.2, Math.sin(a) * 0.5);
     const e = new THREE.Vector3(Math.cos(a) * r * 1.6, -3, Math.sin(a) * r);   // spices fly off and away
-    add(makeSpice(kind), s, e, 2.6 + Math.random() * 1.8, new THREE.Vector3(Math.random() * 9, Math.random() * 9, Math.random() * 9), 0.55);
+    add(produce(id), s, e, 2.6 + Math.random() * 1.8, new THREE.Vector3(Math.random() * 6, Math.random() * 6, Math.random() * 6), 0.7);
   }
 
   // sauce droplets — instanced for cheap

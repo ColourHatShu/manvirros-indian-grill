@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { createStage, LOW_POWER } from './stage.js';
-import { makeKarahi, simmer, makeSpice, makeRisers, rise } from './models.js';
+import { makeKarahi, simmer, makeRisers, rise } from './models.js';
+import { produce, PRODUCE } from './produce.js';
 
 // state.intro 0→1 (spices burst out on load), state.scroll 0→1 (hero scrolled away),
 // state.mx/my -1..1 (pointer) — all written by main.js.
@@ -32,20 +33,18 @@ export function initHero(canvas, state) {
   steam.position.y = 0.2;
   anchor.add(steam);
 
-  // spices orbit in a loose shell; each remembers its home so scroll can push it outward
-  const kinds = ['chili', 'chili', 'anise', 'anise', 'cardamom', 'cardamom', 'cinnamon', 'pepper', 'pepper', 'pepper', 'bay'];
+  // photoscanned produce orbits in a loose shell; each remembers its home so scroll can push it outward
   const spices = [];
-  const N = LOW_POWER ? 22 : 38;
+  const N = LOW_POWER ? 10 : 16;
   for (let i = 0; i < N; i++) {
-    const m = makeSpice(kinds[i % kinds.length]);
+    const m = produce(PRODUCE[i % PRODUCE.length]);
     const phi = Math.acos(1 - 2 * ((i + 0.5) / N)), theta = i * 2.39996;
-    const r = 2.6 + Math.random() * 1.6;
-    const home = new THREE.Vector3(Math.sin(phi) * Math.cos(theta) * r * 1.25, Math.cos(phi) * r * 0.7 + 0.4, Math.sin(phi) * Math.sin(theta) * r);
-    m.userData = { home, spin: new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(1.4), phase: Math.random() * 7 };
+    const r = 2.9 + Math.random() * 1.2;
+    // squash the shell front-to-back so nothing drifts right up to the lens
+    const home = new THREE.Vector3(Math.sin(phi) * Math.cos(theta) * r * 1.3, Math.cos(phi) * r * 0.65 + 0.4, Math.sin(phi) * Math.sin(theta) * r * 0.6);
+    m.userData = { home, spin: new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(0.7), phase: Math.random() * 7 };
     m.rotation.set(Math.random() * 6, Math.random() * 6, Math.random() * 6);
-    const kind = kinds[i % kinds.length];
-    const s = m.userData.scale = kind === 'pepper' ? 1.6 : kind === 'anise' ? 0.6 : 0.8 + Math.random() * 0.35;
-    m.scale.setScalar(s);
+    m.userData.scale = 0.85 + Math.random() * 0.3;
     anchor.add(m);
     spices.push(m);
   }
@@ -84,7 +83,8 @@ export function initHero(canvas, state) {
     anchor.rotation.y = Math.sin(t * 0.15) * 0.15 + sc * 0.6;
 
     cam.set(state.mx * 0.8, 1.9 - state.my * 0.5 + sc * 1.2, 9.5 - sc * 2.5);
-    camera.position.lerp(cam, 0.05);
+    // time-based easing (frame-rate independent); dt 0 = the priming frame, so snap into place
+    camera.position.lerp(cam, dt === 0 ? 1 : 1 - Math.exp(-dt * 3));
     camera.lookAt(anchor.position.x * 0.55, anchor.position.y * 0.6 + 0.1, 0);
   });
 }
