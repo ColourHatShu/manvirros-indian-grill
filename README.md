@@ -1,6 +1,6 @@
 # Manvirro's Indian Grill — website
 
-A static, single-page redesign of manvirros-indiangrill.ca. It needs no build step: plain HTML, CSS and ES modules.
+A static redesign of manvirros-indiangrill.ca with two pages: `index.html` (home) and `menu.html` (full menu). It needs no build step: plain HTML, CSS and ES modules.
 
 ## Run locally
 
@@ -21,10 +21,11 @@ Upload the folder to any static host (the current host, Netlify, Cloudflare Page
 | Section | Tech |
 |---|---|
 | Hero | A reel of **real footage** (tandoori skewers being basted over charcoal, a cream pour into saag paneer, a wok over roaring flame) that crossfades between clips. |
-| **The Flip** | **Real slow-motion footage** of a wok over high flame, scrubbed frame by frame by scroll, with a REC/timecode HUD. |
+| **The Flip** | **Real slow-motion footage** of a wok over high flame. It loops on its own, and the captions and REC/timecode HUD follow the video. |
 | Signatures | Pinned horizontal scroll with 3D tilt cards. Three of the cards play real footage on hover. |
 | The Tandoor | Real footage of bread baked in a tandoor, framed as a tilted 3D card that swings flat to full screen as you scroll |
-| Menu | All 224 items with category tabs, live search with highlighting, and a vegetarian filter |
+| Menu teaser | Six category cards on the home page and a **View full menu** button. Each card deep-links to its category, e.g. `menu.html#tandoori`. |
+| `menu.html` | All 224 items, one category at a time via tabs (short pages, not an endless scroll). Search and the vegetarian filter look across every category. |
 | Qualities | CSS 3D flip cards |
 | Gallery | Masonry grid with a lightbox (keyboard arrows work) |
 | Visit | A live **Open now / Closed** status in Nanaimo time, hours, a map, and click-to-call |

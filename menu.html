@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu · Manvirro's Indian Grill, Nanaimo</title>
+  <meta name="description" content="The full menu at Manvirro's Indian Grill, Nanaimo: tandoori sizzlers, butter chicken, biryani, lamb and goat curries, vegetarian dishes, naan and more.">
+  <meta name="theme-color" content="#0e0907">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23e8a33d'/><text x='32' y='44' font-size='34' text-anchor='middle' font-family='Georgia' font-style='italic' fill='%230e0907'>M</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-menu">
+  <a class="skip" href="#main">Skip to menu</a>
+
+  <header class="nav is-scrolled" id="nav">
+    <a href="index.html" class="brand" aria-label="Manvirro's Indian Grill, home">
+      <span class="brand__word">Manvirro’s</span>
+      <span class="brand__sub">Indian Grill · Nanaimo</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="index.html#story">Story</a>
+      <a href="menu.html" class="is-active" aria-current="page">Menu</a>
+      <a href="index.html#catering">Catering</a>
+      <a href="index.html#visit">Visit</a>
+    </nav>
+    <div class="nav__cta">
+      <a href="#" class="btn btn--ghost" data-glf-cuid="baeeeb75-0e3f-4fea-833a-ca80a0d11aab" data-glf-ruid="0c47ac50-c090-4738-8e64-e0d7c91b661e" data-glf-reservation="true">Book a table</a>
+      <a href="#" class="btn btn--fire" data-glf-cuid="" data-glf-ruid="0c47ac50-c090-4738-8e64-e0d7c91b661e">Order online</a>
+    </div>
+    <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <a href="index.html">Home</a>
+    <a href="index.html#story">Our Story</a>
+    <a href="index.html#catering">Catering</a>
+    <a href="index.html#visit">Visit us</a>
+    <div class="drawer__cta">
+      <a href="#" class="btn btn--fire" data-glf-cuid="" data-glf-ruid="0c47ac50-c090-4738-8e64-e0d7c91b661e">Order online</a>
+      <a href="tel:+12505910558" class="btn btn--ghost">Call 250-591-0558</a>
+    </div>
+  </div>
+
+  <main id="main" class="menu menu--page">
+    <div class="menu__head">
+      <a href="index.html" class="menu__back">← Back to home</a>
+      <p class="eyebrow">The menu</p>
+      <h1 class="h2">Something for <em>every</em> craving.</h1>
+      <div class="menu__tools">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input type="search" id="menuSearch" placeholder="Search butter chicken, naan, vindaloo…" aria-label="Search the whole menu">
+        </label>
+        <label class="toggle"><input type="checkbox" id="vegOnly"><span class="toggle__ui"></span> Vegetarian only</label>
+      </div>
+    </div>
+    <div id="menuTop"></div>
+    <div class="menu__tabs" id="menuTabs" role="tablist" aria-label="Menu categories"></div>
+    <p class="menu__count" id="menuCount" aria-live="polite"></p>
+    <div class="menu__panel" id="menuPanel"></div>
+    <p class="menu__legend"><span class="tag tag--v">V</span> Vegetarian <span class="tag tag--h">🌶</span> Hot <span class="tag tag--s">★</span> House favourite · Prices in CAD, subject to change.</p>
+    <div class="menu__order">
+      <p>Hungry yet?</p>
+      <a href="#" class="btn btn--fire btn--lg" data-glf-cuid="" data-glf-ruid="0c47ac50-c090-4738-8e64-e0d7c91b661e">Order online <span aria-hidden="true">→</span></a>
+      <a href="tel:+12505910558" class="btn btn--ghost btn--lg">Call 250-591-0558</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__row">
+      <p>© <span id="year"></span> Manvirro’s Indian Grill · 1045B Terminal Ave, Nanaimo, BC</p>
+      <nav aria-label="Footer"><a href="index.html">Home</a><a href="index.html#catering">Catering</a><a href="index.html#visit">Hours</a><a href="#main">Back to top ↑</a></nav>
+    </div>
+  </footer>
+
+  <!-- GloriaFood online ordering + reservations -->
+  <script src="https://www.fbgcdn.com/embedder/js/ewm2.js" defer async></script>
+  <script type="module" src="js/menu.js"></script>
+</body>
+</html>

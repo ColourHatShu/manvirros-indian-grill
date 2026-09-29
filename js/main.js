@@ -1,5 +1,3 @@
-import { MENU } from './menu-data.js';
-
 const { gsap, ScrollTrigger, Lenis } = window;
 gsap.registerPlugin(ScrollTrigger);
 const $ = (s, r = document) => r.querySelector(s);
@@ -60,26 +58,9 @@ if (!REDUCED) {
   }, 7000);
 }
 
-// The Flip: real slow-motion footage, scrubbed by scroll. Seeks are chained (never more
-// than one in flight) so fast scrolling stays smooth instead of queueing up stale frames.
-const flipVideo = (() => {
-  const src = $('#flip').dataset.video;
-  if (!src) return null;
-  const v = Object.assign(document.createElement('video'), { src, muted: true, playsInline: true, preload: 'auto', className: 'flip__video' });
-  $('.flip__bars').before(v);
-  let busy = false, want = 0;
-  const seek = () => {
-    if (busy || !v.duration) return;
-    const t = want * (v.duration - 0.05);
-    if (Math.abs(v.currentTime - t) < 0.02) return;
-    busy = true;
-    v.currentTime = t;
-  };
-  v.addEventListener('seeked', () => { busy = false; seek(); });
-  v.addEventListener('loadedmetadata', seek);
-  v.scrubTo = (p) => { want = p; seek(); };
-  return v;
-})();
+// The Flip: real slow-motion footage that plays on its own while it's on screen.
+const flipVideo = $('.flip__video');
+playWhenVisible(flipVideo, '100px');
 
 // Tandoor + dish cards
 playWhenVisible($('.tandoor__frame video'), '200px');
@@ -232,30 +213,24 @@ $$('[data-count]').forEach((el) => {
 // hero scroll-away
 gsap.to('.hero__content', { y: -120, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: '80% top', scrub: true } });
 
-// ---------------- THE FLIP: scroll-scrubbed slow-mo "video" ----------------
+// ---------------- THE FLIP: captions + camera HUD follow the playing video ----------------
 const caps = $$('.flip__cap');
-const capRanges = [[0, 0.13], [0.13, 0.36], [0.36, 0.78], [0.8, 1.01]];
 const tcEl = $('#flipTc'), bar = $('#flipBar');
-ScrollTrigger.create({
-  trigger: '#flip', start: 'top top', end: 'bottom bottom', scrub: true,
-  onUpdate: (s) => {
-    const p = s.progress;
-    flipVideo?.scrubTo(p);
-    bar.style.transform = `scaleX(${p})`;
-    // camera-style timecode of the footage position
-    const frames = Math.floor(p * (flipVideo?.duration || 8) * 24);
-    const pad = (n) => String(n).padStart(2, '0');
-    tcEl.textContent = `00:00:${pad(Math.floor(frames / 24))}:${pad(frames % 24)}`;
-    caps.forEach((c, i) => {
-      const [a, b] = capRanges[i];
-      const on = p >= a && p < b;
-      if (on !== c._on) {
-        c._on = on;
-        gsap.to(c, { opacity: on ? 1 : 0, y: on ? 0 : (p < a ? 30 : -30), duration: 0.6, ease: 'power3.out', overwrite: true });
-      }
-    });
-  },
+const pad = (n) => String(n).padStart(2, '0');
+let capI = -1;
+const showCap = (i) => {
+  if (i === capI) return;
+  caps.forEach((c, j) => gsap.to(c, { opacity: j === i ? 1 : 0, y: j === i ? 0 : (j < i ? -30 : 30), duration: 0.8, ease: 'power3.out', overwrite: true }));
+  capI = i;
+};
+flipVideo.addEventListener('timeupdate', () => {
+  const d = flipVideo.duration || 1, t = flipVideo.currentTime;
+  const frames = Math.floor(t * 24);
+  tcEl.textContent = `00:00:${pad(Math.floor(frames / 24))}:${pad(frames % 24)}`;
+  bar.style.transform = `scaleX(${t / d})`;
+  showCap(Math.min(caps.length - 1, Math.floor((t / d) * caps.length)));   // one caption per quarter of the clip
 });
+showCap(0);
 
 // ---------------- signatures: horizontal scroll ----------------
 const track = $('.sig__track');
@@ -288,49 +263,6 @@ ScrollTrigger.create({
     });
   },
 });
-
-// ---------------- menu ----------------
-const tabsEl = $('#menuTabs'), panel = $('#menuPanel'), search = $('#menuSearch'), vegOnly = $('#vegOnly');
-let activeCat = 'all';
-const total = MENU.reduce((n, c) => n + c.items.length, 0);
-const tabDefs = [{ id: 'all', name: 'All', count: total }, ...MENU.map((c) => ({ id: c.id, name: c.name, count: c.items.length }))];
-tabsEl.innerHTML = tabDefs.map((t) => `<button class="menu__tab" role="tab" data-cat="${t.id}" aria-selected="${t.id === activeCat}">${t.name}<small>${t.count}</small></button>`).join('');
-tabsEl.addEventListener('click', (e) => {
-  const b = e.target.closest('.menu__tab');
-  if (!b) return;
-  activeCat = b.dataset.cat;
-  $$('.menu__tab', tabsEl).forEach((t) => t.setAttribute('aria-selected', String(t === b)));
-  renderMenu(true);
-});
-const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const hl = (text, q) => (q ? esc(text).replace(new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'ig'), '<mark>$1</mark>') : esc(text));
-
-function renderMenu(animate) {
-  const q = search.value.trim().toLowerCase();
-  const cats = MENU.filter((c) => q || activeCat === 'all' || c.id === activeCat);
-  let html = '', shown = 0;
-  for (const c of cats) {
-    const items = c.items.filter(([name, , desc, flags = '']) =>
-      (!vegOnly.checked || flags.includes('v')) && (!q || name.toLowerCase().includes(q) || desc.toLowerCase().includes(q)));
-    if (!items.length) continue;
-    shown += items.length;
-    html += `<div class="menu__cat"><div class="menu__cat-head"><h3>${c.name}</h3><p>${c.blurb}</p></div><ul class="menu__list">`;
-    for (const [name, price, desc, flags = ''] of items) {
-      const tags = (flags.includes('v') ? '<span class="tag tag--v" title="Vegetarian">V</span>' : '')
-        + (flags.includes('h') ? '<span class="tag tag--h" title="Hot">🌶</span>' : '')
-        + (flags.includes('s') ? '<span class="tag tag--s" title="House favourite">★</span>' : '');
-      html += `<li class="item"><div class="item__row"><span class="item__name">${hl(name, q)}${tags}</span><span class="item__dots"></span><span class="item__price">$${price.toFixed(2)}</span></div>${desc ? `<p class="item__desc">${hl(desc, q)}</p>` : ''}</li>`;
-    }
-    html += '</ul></div>';
-  }
-  panel.innerHTML = shown ? html : `<p class="menu__empty">Nothing matches “${esc(search.value)}” — but ask us, we might make it anyway.</p>`;
-  if (animate && shown && !REDUCED) gsap.from($$('.item', panel).slice(0, 24), { y: 18, opacity: 0, duration: 0.6, stagger: 0.02, ease: 'power3.out' });
-  ScrollTrigger.refresh();
-}
-let searchT;
-search.addEventListener('input', () => { clearTimeout(searchT); searchT = setTimeout(() => renderMenu(true), 120); });
-vegOnly.addEventListener('change', () => renderMenu(true));
-renderMenu(false);
 
 // ---------------- qualities: tap to flip on touch ----------------
 $$('.flipcard').forEach((c) => c.addEventListener('click', () => c.classList.toggle('is-flipped')));
