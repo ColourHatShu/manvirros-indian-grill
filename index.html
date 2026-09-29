@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manvirro's Indian Grill · Nanaimo, BC</title>
+  <meta name="description" content="Family-owned Indian restaurant on Terminal Avenue, Nanaimo. Tandoori, biryani, butter chicken and fresh naan from recipes passed down through generations. Dine in, take out, order online, catering for 25+.">
+  <meta name="theme-color" content="#0e0907">
+  <meta property="og:title" content="Manvirro's Indian Grill · Nanaimo">
+  <meta property="og:description" content="Authentic Indian cuisine with a modern flair. Order online or book a table.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=1200&q=75">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23e8a33d'/><text x='32' y='44' font-size='34' text-anchor='middle' font-family='Georgia' font-style='italic' fill='%230e0907'>M</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+    } }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Manvirro's Indian Grill",
+    "servesCuisine": "Indian",
+    "priceRange": "$$",
+    "telephone": "+1-250-591-0558",
+    "email": "manvirros1045@gmail.com",
+    "url": "https://manvirros-indiangrill.ca/",
+    "image": "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=1200&q=75",
+    "address": { "@type": "PostalAddress", "streetAddress": "1045B Terminal Avenue", "addressLocality": "Nanaimo", "addressRegion": "BC", "postalCode": "V9S 4K3", "addressCountry": "CA" },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "11:00", "closes": "14:30" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "16:00", "closes": "23:00" }
+    ],
+    "acceptsReservations": true,
+    "hasMenu": "https://manvirros-indiangrill.ca/#menu"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ============ LOADER ============ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <svg class="loader__mandala" viewBox="0 0 200 200">
+      <g fill="none" stroke="currentColor" stroke-width="1.2">
+        <circle cx="100" cy="100" r="92" stroke-dasharray="2 6"/>
+        <circle cx="100" cy="100" r="70"/>
+        <g class="loader__petals">
+          <path d="M100 30 C112 55 112 70 100 100 C88 70 88 55 100 30Z"/>
+          <path d="M100 30 C112 55 112 70 100 100 C88 70 88 55 100 30Z" transform="rotate(45 100 100)"/>
+          <path d="M100 30 C112 55 112 70 100 100 C88 70 88 55 100 30Z" transform="rotate(90 100 100)"/>
+          <path d="M100 30 C112 55 112 70 100 100 C88 70 88 55 100 30Z" transform="rotate(135 100 100)"/>
+          <path d="M100 30 C112 55 112 70 100 100 C88 70 88 55 100 30Z" transform="rotate(180 100 100)"/>
+          <path d="M100 30 C112 55 112 70 100 100 C88 70 88 55 100 30Z" transform="rotate(225 100 100)"/>
+          <path d="M100 30 C112 55 112 70 100 100 C88 70 88 55 100 30Z" transform="rotate(270 100 100)"/>
+          <path d="M100 30 C112 55 112 70 100 100 C88 70 88 55 100 30Z" transform="rotate(315 100 100)"/>
+        </g>
+      </g>
+    </svg>
+    <div class="loader__word">Manvirro’s</div>
+    <div class="loader__count"><span id="loaderCount">0</span>%</div>
+  </div>
+
+  <div class="cursor" aria-hidden="true"><span></span></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a href="#top" class="brand" aria-label="Manvirro's Indian Grill, home">
+      <span class="brand__word">Manvirro’s</span>
+      <span class="brand__sub">Indian Grill · Nanaimo</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#story">Story</a>
+      <a href="#flip">The Flip</a>
+      <a href="#menu">Menu</a>
+      <a href="#catering">Catering</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <div class="nav__cta">
+      <a href="#" class="btn btn--ghost" data-glf-cuid="baeeeb75-0e3f-4fea-833a-ca80a0d11aab" data-glf-ruid="0c47ac50-c090-4738-8e64-e0d7c91b661e" data-glf-reservation="true">Book a table</a>
+      <a href="#" class="btn btn--fire magnetic" data-glf-cuid="" data-glf-ruid="0c47ac50-c090-4738-8e64-e0d7c91b661e">Order online</a>
+    </div>
+    <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <a href="#story">Our Story</a>
+    <a href="#flip">The Flip</a>
+    <a href="#menu">Menu</a>
+    <a href="#catering">Catering</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#visit">Visit us</a>
+    <div class="drawer__cta">
+      <a href="#" class="btn btn--fire" data-glf-cuid="" data-glf-ruid="0c47ac50-c090-4738-8e64-e0d7c91b661e">Order online</a>
+      <a href="tel:+12505910558" class="btn btn--ghost">Call 250-591-0558</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <canvas class="hero__canvas" id="hero3d" aria-label="A copper karahi of butter chicken with spices floating around it"></canvas>
+      <div class="hero__vignette"></div>
+      <div class="hero__content">
+        <p class="eyebrow reveal-up"><span class="open-dot" data-open-dot></span><span data-open-text>Terminal Avenue · Nanaimo</span></p>
+        <h1 class="hero__title">
+          <span class="line"><span class="word">Recipes</span> <span class="word">passed</span></span>
+          <span class="line"><span class="word">down</span> <span class="word"><em>by&nbsp;fire.</em></span></span>
+        </h1>
+        <p class="hero__lede reveal-up">Family-owned Indian grill. Our great-grandparents’ recipes, a blazing clay tandoor, and warm Nanaimo hospitality.</p>
+        <div class="hero__actions reveal-up">
+          <a href="#" class="btn btn--fire btn--lg magnetic" data-glf-cuid="" data-glf-ruid="0c47ac50-c090-4738-8e64-e0d7c91b661e">Order online <span aria-hidden="true">→</span></a>
+          <a href="#menu" class="btn btn--ghost btn--lg">Explore the menu</a>
+        </div>
+      </div>
+      <a href="#story" class="hero__scroll" aria-label="Scroll to our story"><span></span>Scroll</a>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Butter Chicken</span><i>✦</i><span>Tandoori Sizzlers</span><i>✦</i><span>Hyderabadi Dum Biryani</span><i>✦</i><span>Garlic Naan</span><i>✦</i><span>Lamb Rogan Josh</span><i>✦</i><span>Mango Lassi</span><i>✦</i><span>Paneer Tikka</span><i>✦</i><span>Gulab Jamun</span><i>✦</i>
+        <span>Butter Chicken</span><i>✦</i><span>Tandoori Sizzlers</span><i>✦</i><span>Hyderabadi Dum Biryani</span><i>✦</i><span>Garlic Naan</span><i>✦</i><span>Lamb Rogan Josh</span><i>✦</i><span>Mango Lassi</span><i>✦</i><span>Paneer Tikka</span><i>✦</i><span>Gulab Jamun</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ============ STORY ============ -->
+    <section class="story section" id="story">
+      <div class="story__grid">
+        <div class="story__media">
+          <figure class="tilt story__img story__img--a" data-parallax="-0.12"><img src="https://images.unsplash.com/photo-1768806470347-0d336287d6b8?auto=format&fit=crop&w=1200&q=75" alt="A chef tossing a flaming pan in the Manvirro's kitchen" loading="lazy"></figure>
+          <figure class="tilt story__img story__img--b" data-parallax="0.1"><img src="https://images.unsplash.com/photo-1716816211590-c15a328a5ff0?auto=format&fit=crop&w=1200&q=75" alt="Bowls of whole spices and fresh chillies" loading="lazy"></figure>
+          <div class="story__seal" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs><text><textPath href="#circ">FAMILY RECIPES · SINCE GENERATIONS · FAMILY RECIPES · </textPath></text></svg>
+            <span>✦</span>
+          </div>
+        </div>
+        <div class="story__text">
+          <p class="eyebrow">Our story</p>
+          <h2 class="h2 split">Authentic East Indian cuisine, <em>cooked like family.</em></h2>
+          <p class="fade">Manvirro’s Indian Grill is a family-owned restaurant, and many of our dishes are recipes passed down from our great-grandparents.</p>
+          <p class="fade">The essence of the Indian kitchen is a classic combination of knowledge, culinary roots, a little magic and respect for traditional values. We prepare every plate with high-quality ingredients, in a refined style, and serve it with warm hospitality.</p>
+          <p class="fade">Authentic yet innovative — a menu that honours tradition while reinventing it, in a room awash in the hues of India’s signature spices.</p>
+          <dl class="stats">
+            <div><dt><span data-count="200">0</span>+</dt><dd>dishes on the menu</dd></div>
+            <div><dt><span data-count="7">0</span></dt><dd>days a week, lunch &amp; dinner</dd></div>
+            <div><dt><span data-count="25">0</span>+</dt><dd>guests? We’ll cater it</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ THE FLIP (scroll-scrubbed 3D "video") ============ -->
+    <!-- Have real footage? Set data-video="assets/flip.mp4" and it replaces the 3D scene,
+         scrubbed frame-by-frame by scroll. Encode with dense keyframes for smooth scrubbing:
+         ffmpeg -i in.mov -vf scale=1920:-2 -c:v libx264 -g 1 -crf 23 -an -movflags +faststart assets/flip.mp4 -->
+    <section class="flip" id="flip" aria-label="The Flip: a slow-motion karahi toss" data-video="">
+      <div class="flip__sticky">
+        <canvas class="flip__canvas" id="flip3d" aria-hidden="true"></canvas>
+        <div class="flip__bars" aria-hidden="true"></div>
+        <div class="flip__hud" aria-hidden="true">
+          <span class="rec"><i></i>REC</span>
+          <span class="tc" id="flipTc">00:00:00:00</span>
+          <span class="fps">1000 fps · slow motion</span>
+        </div>
+        <div class="flip__captions">
+          <div class="flip__cap" data-at="0"><p class="eyebrow">Chapter I · The Flip</p><h2 class="h2">High heat.<br><em>Higher stakes.</em></h2><p>Keep scrolling — you’re in control of the camera.</p></div>
+          <div class="flip__cap" data-at="1"><h2 class="h2">One flick of the wrist.</h2><p>Every karahi dish is tossed to order over open flame.</p></div>
+          <div class="flip__cap" data-at="2"><h2 class="h2"><em>Bullet time.</em></h2><p>Tikka, paneer and fresh naan, suspended mid-air, kissed by smoke.</p></div>
+          <div class="flip__cap" data-at="3"><h2 class="h2">Stuck the landing.</h2><p>From the pan to your table in minutes. <a href="#menu" class="link">See the menu →</a></p></div>
+        </div>
+        <div class="flip__progress" aria-hidden="true"><span id="flipBar"></span></div>
+      </div>
+    </section>
+
+    <!-- ============ SIGNATURES (horizontal scroll) ============ -->
+    <section class="sig" id="signatures" aria-label="Signature dishes">
+      <div class="sig__pin">
+        <div class="sig__head">
+          <p class="eyebrow">Signatures</p>
+          <h2 class="h2">The plates Nanaimo<br><em>keeps coming back for.</em></h2>
+        </div>
+        <div class="sig__track">
+          <article class="dish tilt">
+            <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=1200&q=75" alt="Butter chicken with basmati rice" loading="lazy">
+            <div class="dish__body"><span class="dish__no">01</span><h3>Butter Chicken</h3><p>Tandoori-marinated breast in a tomato butter-cream sauce. Out of this world.</p><span class="dish__price">$17.99</span></div>
+          </article>
+          <article class="dish tilt">
+            <img src="https://images.unsplash.com/photo-1610057099431-d73a1c9d2f2f?auto=format&fit=crop&w=1200&q=75" alt="Tandoori chicken" loading="lazy">
+            <div class="dish__body"><span class="dish__no">02</span><h3>Tandoori Chicken</h3><p>Bone-in, yogurt-marinated and roasted in the clay oven. Served sizzling.</p><span class="dish__price">$21.99</span></div>
+          </article>
+          <article class="dish tilt">
+            <img src="https://images.unsplash.com/photo-1655979284091-eea0e93405ee?auto=format&fit=crop&w=1200&q=75" alt="Fresh naan bread" loading="lazy">
+            <div class="dish__body"><span class="dish__no">03</span><h3>Garlic Naan</h3><p>Slapped onto the tandoor wall, finished with garlic and basil.</p><span class="dish__price">$3.99</span></div>
+          </article>
+          <article class="dish tilt">
+            <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1200&q=75" alt="Golden samosas" loading="lazy">
+            <div class="dish__body"><span class="dish__no">04</span><h3>Veggie Samosa</h3><p>Flaky pastry, spiced peas and potato, tamarind and mint chutney.</p><span class="dish__price">$7.99</span></div>
+          </article>
+          <article class="dish tilt">
+            <img src="https://images.unsplash.com/photo-1779474989201-fe2d22ff3f79?auto=format&fit=crop&w=1200&q=75" alt="Chicken tikka skewers on the grill" loading="lazy">
+            <div class="dish__body"><span class="dish__no">05</span><h3>Chicken Tikka</h3><p>Boneless chicken in our special marinade, charred on skewers in the tandoor.</p><span class="dish__price">$18.99</span></div>
+          </article>
+          <article class="dish tilt">
+            <img src="https://images.unsplash.com/photo-1765360024331-25b63e85272e?auto=format&fit=crop&w=1200&q=75" alt="Crispy pakoras with chutneys" loading="lazy">
+            <div class="dish__body"><span class="dish__no">06</span><h3>Pakora Platter</h3><p>Chicken and vegetable pakora with a veggie samosa and three chutneys.</p><span class="dish__price">$21.99</span></div>
+          </article>
+          <article class="dish tilt">
+            <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=1200&q=75" alt="Chicken biryani" loading="lazy">
+            <div class="dish__body"><span class="dish__no">07</span><h3>Hyderabadi Dum Biryani</h3><p>Layers of fluffy basmati, fragrant spices and caramelized onions.</p><span class="dish__price">$19.99</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TANDOOR ============ -->
+    <section class="tandoor" id="tandoor" aria-label="The tandoor">
+      <div class="tandoor__sticky">
+        <canvas class="tandoor__canvas" id="tandoor3d" aria-hidden="true"></canvas>
+        <div class="tandoor__steps">
+          <div class="step"><span class="step__n">I</span><h3>Marinated overnight</h3><p>Yogurt, ginger, garlic and a spice blend that never leaves the family.</p></div>
+          <div class="step"><span class="step__n">II</span><h3>Into the clay oven</h3><p>Tandoors run hotter than 400°C. Skewers go in; smoke and char come out.</p></div>
+          <div class="step"><span class="step__n">III</span><h3>Served sizzling</h3><p>On a hot plate with peppers, onions, cabbage and our butter sauce.</p></div>
+        </div>
+        <p class="tandoor__label eyebrow">Chapter II · The Tandoor</p>
+      </div>
+    </section>
+
+    <!-- ============ MENU ============ -->
+    <section class="menu section" id="menu">
+      <div class="menu__head">
+        <p class="eyebrow">The menu</p>
+        <h2 class="h2">Something for <em>every</em> craving.</h2>
+        <div class="menu__tools">
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input type="search" id="menuSearch" placeholder="Search butter chicken, naan, vindaloo…" aria-label="Search the menu">
+          </label>
+          <label class="toggle"><input type="checkbox" id="vegOnly"><span class="toggle__ui"></span> Vegetarian only</label>
+        </div>
+      </div>
+      <div class="menu__tabs" id="menuTabs" role="tablist" aria-label="Menu categories"></div>
+      <div class="menu__panel" id="menuPanel" aria-live="polite"></div>
+      <p class="menu__legend"><span class="tag tag--v">V</span> Vegetarian <span class="tag tag--h">🌶</span> Hot <span class="tag tag--s">★</span> House favourite · Prices in CAD, subject to change.</p>
+    </section>
+
+    <!-- ============ QUALITIES (3D flip cards) ============ -->
+    <section class="qual section" aria-label="Our qualities">
+      <div class="qual__head">
+        <p class="eyebrow">Our qualities</p>
+        <h2 class="h2">Authentic Indian flavour, <em>modern flair.</em></h2>
+      </div>
+      <div class="qual__grid">
+        <button class="flipcard" type="button" aria-label="Royal taste — flip for details">
+          <span class="flipcard__inner">
+            <span class="flipcard__face flipcard__front"><img src="https://images.unsplash.com/photo-1768806470347-0d336287d6b8?auto=format&fit=crop&w=1200&q=75" alt="" loading="lazy"><b>Royal taste</b></span>
+            <span class="flipcard__face flipcard__back"><b>Royal taste</b><span>Mughal-era classics — korma, rogan josh, Kashmiri — cooked the way they were meant to be.</span></span>
+          </span>
+        </button>
+        <button class="flipcard" type="button" aria-label="Fresh and clean — flip for details">
+          <span class="flipcard__inner">
+            <span class="flipcard__face flipcard__front"><img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=1200&q=75" alt="" loading="lazy"><b>Fresh &amp; clean</b></span>
+            <span class="flipcard__face flipcard__back"><b>Fresh &amp; clean</b><span>Fresh, nutritious food that soothes your stomach. Our mission is a fresh food experience.</span></span>
+          </span>
+        </button>
+        <button class="flipcard" type="button" aria-label="Whole spices — flip for details">
+          <span class="flipcard__inner">
+            <span class="flipcard__face flipcard__front"><img src="https://images.unsplash.com/photo-1581600140682-d4e68c8cde32?auto=format&fit=crop&w=1200&q=75" alt="" loading="lazy"><b>Whole spices</b></span>
+            <span class="flipcard__face flipcard__back"><b>Whole spices</b><span>Cardamom, star anise, cumin and chilli — toasted and ground for real depth of flavour.</span></span>
+          </span>
+        </button>
+        <button class="flipcard" type="button" aria-label="Fast delivery — flip for details">
+          <span class="flipcard__inner">
+            <span class="flipcard__face flipcard__front"><img src="https://images.unsplash.com/photo-1631452180539-96aca7d48617?auto=format&fit=crop&w=1200&q=75" alt="" loading="lazy"><b>Order online</b></span>
+            <span class="flipcard__face flipcard__back"><b>Order online</b><span>Pickup or delivery, straight from our kitchen. Hot, fast and packed with care.</span></span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ CATERING ============ -->
+    <section class="catering" id="catering">
+      <div class="catering__bg" data-parallax="0.2"><img src="https://images.unsplash.com/photo-1728910156510-77488f19b152?auto=format&fit=crop&w=1200&q=75" alt="" loading="lazy"></div>
+      <div class="catering__card">
+        <p class="eyebrow">Catering · events &amp; parties</p>
+        <h2 class="h2">From backyard parties<br>to <em>big fat weddings.</em></h2>
+        <p>Catering starts at 25 guests. Our team understands every aspect of catering — from casual get-togethers to weddings and engagements across Nanaimo — and looks forward to exceeding your expectations.</p>
+        <ul class="catering__list">
+          <li>Weddings &amp; engagements</li>
+          <li>Corporate lunches</li>
+          <li>Birthdays &amp; family events</li>
+          <li>Custom menus, veg &amp; non-veg</li>
+        </ul>
+        <div class="catering__cta">
+          <a href="tel:+12505910558" class="btn btn--fire magnetic">Call 250-591-0558</a>
+          <a href="mailto:manvirros1045@gmail.com?subject=Catering%20enquiry" class="btn btn--ghost">Email an enquiry</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GALLERY ============ -->
+    <section class="gallery section" id="gallery">
+      <div class="gallery__head">
+        <p class="eyebrow">Gallery</p>
+        <h2 class="h2">Eat with <em>your eyes</em> first.</h2>
+      </div>
+      <div class="gallery__grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- ============ VISIT ============ -->
+    <section class="visit section" id="visit">
+      <div class="visit__grid">
+        <div class="visit__info">
+          <p class="eyebrow">Visit us</p>
+          <h2 class="h2">Pull up a chair on <em>Terminal&nbsp;Ave.</em></h2>
+          <div class="status" id="openStatus"><span class="open-dot" data-open-dot></span><span data-open-text>Checking hours…</span></div>
+          <table class="hours">
+            <caption class="sr-only">Opening hours</caption>
+            <tbody>
+              <tr data-day="lunch"><th scope="row">Lunch · every day</th><td>11:00 am – 2:30 pm</td></tr>
+              <tr data-day="dinner"><th scope="row">Dinner · every day</th><td>4:00 pm – 11:00 pm</td></tr>
+            </tbody>
+          </table>
+          <address>
+            <a href="https://maps.google.com/?q=1045B+Terminal+Avenue+Nanaimo+BC+V9S+4K3" target="_blank" rel="noopener">1045B Terminal Avenue<br>Nanaimo, BC V9S 4K3</a>
+            <a href="tel:+12505910558">250-591-0558</a>
+            <a href="mailto:manvirros1045@gmail.com">manvirros1045@gmail.com</a>
+          </address>
+          <div class="visit__cta">
+            <a href="#" class="btn btn--fire magnetic" data-glf-cuid="baeeeb75-0e3f-4fea-833a-ca80a0d11aab" data-glf-ruid="0c47ac50-c090-4738-8e64-e0d7c91b661e" data-glf-reservation="true">Book a table</a>
+            <a href="https://maps.google.com/?q=1045B+Terminal+Avenue+Nanaimo+BC+V9S+4K3" target="_blank" rel="noopener" class="btn btn--ghost">Get directions</a>
+          </div>
+        </div>
+        <div class="visit__map tilt">
+          <iframe title="Map to Manvirro's Indian Grill" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=1045B%20Terminal%20Avenue%2C%20Nanaimo%2C%20BC&z=15&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__big" aria-hidden="true">Manvirro’s</div>
+    <div class="footer__row">
+      <p>© <span id="year"></span> Manvirro’s Indian Grill · 1045B Terminal Ave, Nanaimo, BC · Photos via <a href="https://unsplash.com/?utm_source=manvirros&amp;utm_medium=referral" target="_blank" rel="noopener">Unsplash</a></p>
+      <nav aria-label="Footer"><a href="#menu">Menu</a><a href="#catering">Catering</a><a href="#visit">Hours</a><a href="#top">Back to top ↑</a></nav>
+    </div>
+  </footer>
+
+  <!-- lightbox -->
+  <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+    <button class="lightbox__close" aria-label="Close">×</button>
+    <button class="lightbox__nav lightbox__prev" aria-label="Previous photo">‹</button>
+    <img alt="">
+    <button class="lightbox__nav lightbox__next" aria-label="Next photo">›</button>
+  </dialog>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <!-- GloriaFood online ordering + reservations (same restaurant IDs as the current site) -->
+  <script src="https://www.fbgcdn.com/embedder/js/ewm2.js" defer async></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
