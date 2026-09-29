@@ -20,20 +20,20 @@ Upload the folder to any static host (the current host, Netlify, Cloudflare Page
 
 | Section | Tech |
 |---|---|
-| Hero | Real-time 3D (Three.js): a copper karahi of butter chicken with a rippling sauce surface and steam, plus floating chillies, star anise, cardamom, cinnamon, peppercorns and bay leaves. It reacts to the mouse and scroll, with bloom post-processing. |
-| **The Flip** | A scroll-scrubbed 3D "slow-motion video". The karahi gets tossed over a gas flame, then naan, tikka, paneer, spices and sauce droplets hang in bullet time while the camera orbits them. A REC/timecode HUD sits on top. |
-| Signatures | Pinned horizontal scroll with 3D tilt cards |
-| The Tandoor | A 3D clay oven with glowing coals, skewers, ember and smoke particles, and orbiting naan. The camera cranes as you scroll. |
+| Hero | A reel of **real footage** (tandoori skewers being basted over charcoal, a cream pour into saag paneer, a wok over roaring flame) that crossfades between clips. **Photoscanned** onion, ginger, lime, lemon and pomegranate float over it in real-time 3D and react to the mouse and scroll. |
+| **The Flip** | **Real slow-motion footage** of a wok over high flame, scrubbed frame by frame by scroll, with a REC/timecode HUD. Scanned produce is tossed up through the frame in 3D. |
+| Signatures | Pinned horizontal scroll with 3D tilt cards. Three of the cards play real footage on hover. |
+| The Tandoor | Real footage of bread baked in a tandoor, framed as a tilted 3D card that swings flat to full screen as you scroll |
 | Menu | All 224 items with category tabs, live search with highlighting, and a vegetarian filter |
 | Qualities | CSS 3D flip cards |
 | Gallery | Masonry grid with a lightbox (keyboard arrows work) |
 | Visit | A live **Open now / Closed** status in Nanaimo time, hours, a map, and click-to-call |
 
-All 3D models are built in code (`js/models.js`), so there are no model files to download or break. Rendering pauses when a scene is off-screen. Phones get lighter scenes with no bloom. Browsers without WebGL fall back to photos, and `prefers-reduced-motion` is respected.
+Videos play only while they're on screen. The 3D layers pause when off-screen, and phones get fewer objects. Browsers without WebGL simply show the footage with no 3D layer, and `prefers-reduced-motion` stops the reel from cycling.
 
 **Online ordering and table booking** use the same GloriaFood restaurant IDs as the current site, so orders keep flowing to the same account.
 
-## Using real flip footage
+## Using the restaurant's own flip footage
 
 Film a real pan toss (slow-mo on a phone works well), then encode it with a keyframe on every frame so scrubbing is smooth:
 
@@ -41,11 +41,15 @@ Film a real pan toss (slow-mo on a phone works well), then encode it with a keyf
 ffmpeg -i toss.mov -vf scale=1920:-2 -c:v libx264 -g 1 -crf 23 -an -movflags +faststart assets/flip.mp4
 ```
 
-Then set `data-video="assets/flip.mp4"` on `<section id="flip">` in `index.html`. Scroll now scrubs the video in place of the 3D scene.
+Then set `data-video="assets/flip.mp4"` on `<section id="flip">` in `index.html` to replace the stock clip.
 
 ## 3D produce
 
 The floating onion, ginger, lime, lemon and pomegranate are photoscanned models from [Poly Haven](https://polyhaven.com/models/food). They're CC0 (public domain), so there's nothing to credit or license. `js/produce.js` currently loads them from Poly Haven's CDN. Before launch, download the 1k glTF versions into `/assets/models` and point `BASE` in that file at them, so the site doesn't depend on someone else's bandwidth.
+
+## Video
+
+The clips are free stock footage from [Pexels](https://www.pexels.com/license/), which allows commercial use with no attribution required. Pexels video IDs used: 9574814, 34798481, 4926209 (hero); 2894888 (The Flip); 38483155 (tandoor); 11895617, 29711427, 9574814 (card hovers). They are hotlinked from `videos.pexels.com`. Before launch, download the 720p files into `/assets/video` and self-host them, and ideally replace them with footage from the restaurant's own kitchen.
 
 ## Photos
 
